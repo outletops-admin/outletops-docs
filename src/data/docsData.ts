@@ -1,4 +1,4 @@
-export type CalloutType = 'note' | 'tip' | 'warning';
+export type CalloutType = 'note' | 'tip' | 'warning' | 'important';
 
 export interface DocCallout {
   type: CalloutType;
@@ -37,10 +37,12 @@ import { gettingStarted } from './categories/gettingStarted';
 import { superadmin } from './categories/superadmin';
 import { management } from './categories/management';
 import { pos } from './categories/pos';
+import { publicCategory } from './categories/public';
 
 export const docsData: CategoryGroup[] = [
   gettingStarted,
   superadmin,
   management,
-  pos
+  pos,
+  publicCategory
 ];

@@ -20,7 +20,8 @@ import {
   ArrowUp,
   ArrowLeft,
   ArrowRight,
-  Compass
+  Compass,
+  QrCode
 } from 'lucide-react';
 import { docsData } from './data/docsData';
 import type { ArticleDetail } from './data/docsData';
@@ -40,7 +41,8 @@ function App() {
     'getting-started': false,
     'superadmin-portal': false,
     'management-backend': false,
-    'pos-operations': false
+    'pos-operations': false,
+    'public-ordering': false
   });
 
   // Checklist state for Interactive Roadmap
@@ -154,6 +156,7 @@ function App() {
       case 'tip':
         return <Check size={18} />;
       case 'warning':
+      case 'important':
         return <ShieldAlert size={18} />;
       case 'note':
       default:
@@ -172,6 +175,8 @@ function App() {
         return <Building className="category-icon" size={18} />;
       case 'pos-operations':
         return <ShoppingBag className="category-icon" size={18} />;
+      case 'public-ordering':
+        return <QrCode className="category-icon" size={18} />;
       default:
         return <BookOpen className="category-icon" size={18} />;
     }
@@ -357,6 +362,7 @@ function App() {
                       {category.id === 'superadmin-portal' && "Platform provisioning panel. Set tenant subdomains, licensing parameters, and schedules."}
                       {category.id === 'management-backend' && "Configure rosters, manage payroll schedules, process ingredient deliveries, and monitor audits."}
                       {category.id === 'pos-operations' && "Touch order processing, kitchen displays (KDS), petty cash logging, and day-end audits."}
+                      {category.id === 'public-ordering' && "Customer-facing QR menu ordering, table waiter call escalation, and live order tracking timelines."}
                     </p>
                     <div className="module-card-links">
                       {category.articles.slice(0, 3).map(art => (

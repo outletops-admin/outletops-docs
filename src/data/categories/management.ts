@@ -9,7 +9,7 @@ export const management: CategoryGroup = {
       name: "Analytics Home",
       path: "/client/:orgId/dashboard",
       breadcrumbs: ["Management Backend", "Analytics Home"],
-      description: "Overview of your restaurant's daily sales, net revenues, active employees, and open issues.",
+      description: "Overview of your restaurant's daily sales, net revenues, active employees, and open operational issues.",
       screenshot: "/src/assets/screenshots/admin_dashboard.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager"],
@@ -18,19 +18,59 @@ export const management: CategoryGroup = {
           id: "understanding-dashboard-metrics",
           title: "Key Management Metrics",
           content: [
-            "The Analytics Home dashboard aggregates critical indicators across your outlet operations, updating in real time as registers process sales and kitchen staff fulfill orders:",
-            "• Net Sales: Total gross receipts minus applied discount vouchers and sales taxes. Represents true income.",
-            "• Average Order Value (AOV): Calculated as `Net Sales / Order Count`. A vital sales metric to track employee upselling effectiveness.",
-            "• Dine-in vs Takeaway: Break-down of sales channels. Helps managers optimize front-of-house vs packaging supplies.",
-            "• Live Roster Count: Currently clocked-in staff, flagging late arrivals against the scheduled roster."
+            "The Analytics Home dashboard aggregates critical operational indicators across your outlet:",
+            "• Sales Overview: Total gross sales, order count, and payment method summaries.",
+            "• Active Tasks & Issues: Live status of pending staff tasks and raised equipment/kitchen issues.",
+            "• Roster Status: Summary of currently clocked-in staff vs scheduled shifts."
           ]
-        },
+        }
+      ]
+    },
+    {
+      id: "multi-outlet-switcher",
+      name: "Multi-Outlet Org Switcher",
+      path: "/client/:orgId",
+      breadcrumbs: ["Management Backend", "Org Switcher"],
+      description: "Seamlessly switch between multiple owned restaurant outlets from a single admin login.",
+      screenshot: "/src/assets/screenshots/admin_org_switcher.png",
+      moduleKey: "MAIN",
+      roles: ["Admin"],
+      sections: [
         {
-          id: "analytics-drilldown",
-          title: "Visual Graphs & Time Ranges",
+          id: "org-switcher-ops",
+          title: "Switching Outlets Without Re-Logging In",
           content: [
-            "Managers can toggle timelines (Today, Yesterday, Last 7 Days, Month-to-date) to view trends. Comparison indicators calculate percentage changes against the previous period, allowing rapid performance audits."
+            "For restaurant owners who manage multiple outlets (e.g. multi-brand owners or chain franchisees), OutletOps provides a unified Organization Switcher in the top header:",
+            "• One-Click Context Switch: Selecting a different outlet instantly switches your active context, loading that outlet's permissions, inventory, staff, and sales data without requiring logout.",
+            "• OrgMembership Architecture: Powered by `OrgMembership` relations. An admin user can belong to 4 or 6 different restaurant organizations while maintaining strict tenant isolation."
           ]
+        }
+      ]
+    },
+    {
+      id: "roles-permissions-comparison",
+      name: "Roles & Permissions Model",
+      path: "/client/:orgId/roles",
+      breadcrumbs: ["Management Backend", "Roles & Permissions"],
+      description: "Explainer comparing full Admin access against restricted Employee views.",
+      screenshot: "/src/assets/screenshots/employee_sidebar_restricted.png",
+      moduleKey: "MAIN",
+      roles: ["Admin", "Manager", "Chef", "Waiter"],
+      sections: [
+        {
+          id: "rbac-architecture",
+          title: "Admin vs. Employee Sidebar Comparison",
+          content: [
+            "OutletOps enforces strict Role-Based Access Control (RBAC) across both web and mobile clients:",
+            "• Admin View: Org Admins see the complete sidebar containing all enabled management modules (Employees, Salary, Settings, Gateways, Logs, Inventory).",
+            "• Restricted Employee View: When a staff member (e.g. Waiter or Chef) logs in, `getEffectiveAccess()` evaluates their specific role permissions and hides unauthorized modules.",
+            "• Security Enforcement: Access control is enforced on the server-side — attempting direct URL navigation to a restricted page (e.g. `/salary-management`) returns a 403 Forbidden error."
+          ],
+          callout: {
+            type: "important",
+            title: "Superadmin Exemption vs Admin Scope",
+            content: "Platform Superadmin is the only role unconditionally exempt from per-org feature toggles. An org's own Admin MUST respect the feature toggles configured for their organization by the superadmin."
+          }
         }
       ]
     },
@@ -39,7 +79,7 @@ export const management: CategoryGroup = {
       name: "Kanban Task Board",
       path: "/client/:orgId/task",
       breadcrumbs: ["Management Backend", "Task Coordinator"],
-      description: "Assign and track cleaning schedules, safety checks, and end-of-day operations.",
+      description: "Assign and track cleaning schedules, safety checks, and operational duties.",
       screenshot: "/src/assets/screenshots/admin_tasks.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager", "Chef", "Waiter"],
@@ -51,36 +91,34 @@ export const management: CategoryGroup = {
             "Coordinate operational checklists across kitchen, bar, and dining departments using an interactive board:",
             "• Task Cards: Cards display title, description, priority (High, Medium, Low), and assigned staff.",
             "• Drag-and-Drop Columns: Move tasks from Pending to In-Progress, and then Completed as work progresses.",
-            "• Verification Photos: Employees can capture and attach pictures directly from the mobile app (e.g., pizza oven clean status) to verify completion."
-          ],
-          callout: {
-            type: "tip",
-            title: "Quality Control",
-            content: "Managers can write direct feedback comments on task cards to request re-cleans or clarify tasks."
-          }
+            "• Verification Photos: Staff can upload up to 3 completion photos to prove work quality."
+          ]
         }
       ]
     },
     {
-      id: "admin-create-task",
-      name: "Create Task",
-      path: "/client/:orgId/task/new",
-      breadcrumbs: ["Management Backend", "Create Task"],
-      description: "Form used by managers to assign a specific task to individual employees or departments.",
-      screenshot: "/src/assets/screenshots/admin_tasks.png",
+      id: "ai-task-review-placeholder",
+      name: "AI Task Completion Review",
+      path: "/client/:orgId/ai-review",
+      breadcrumbs: ["Management Backend", "AI Task Review"],
+      description: "Automated vision verification of employee task completion photos powered by Gemini API.",
+      screenshot: "/src/assets/screenshots/admin_ai_review.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager"],
       sections: [
         {
-          id: "task-form-details",
-          title: "Task Form Inputs",
+          id: "ai-review-status",
+          title: "Automated Photo Verification (Feature Status)",
           content: [
-            "Quickly delegate duties to your team by filling out the Task form:",
-            "• Title: Concise task name (e.g. End-of-Day Sanitization).",
-            "• Detailed Instructions: Step-by-step description of required procedures.",
-            "• Target Assignee: Assign to a specific employee or broadcast to a whole department.",
-            "• Priority & Deadline: Set due dates and critical urgency tags."
-          ]
+            "The AI Task Completion Review system analyzes employee task submission photos using the Gemini API (with Ollama local fallback):",
+            "• Backend Status: Backend API controllers and Gemini vision verification are fully built, tested, and functional.",
+            "• Frontend Status: The web interface is currently marked as 'Coming Soon' / in-progress on the main dashboard, while full photo submissions and AI verification run actively through the native mobile app."
+          ],
+          callout: {
+            type: "note",
+            title: "Development Status",
+            content: "AI Task Review runs live on the mobile app. The web frontend placeholder page will be replaced with a full review queue UI in the upcoming release."
+          }
         }
       ]
     },
@@ -89,7 +127,8 @@ export const management: CategoryGroup = {
       name: "Issues Raised Log",
       path: "/client/:orgId/issue",
       breadcrumbs: ["Management Backend", "Issues Raised"],
-      description: "Centralized list of staff-reported problems (e.g. broken equipment, ingredient shortages, system errors).",
+      description: "Centralized log of staff-reported problems (equipment failures, ingredient shortages, maintenance).",
+      screenshot: "/src/assets/screenshots/admin_issues.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager"],
       sections: [
@@ -97,10 +136,9 @@ export const management: CategoryGroup = {
           id: "issues-log",
           title: "Resolving Staff Issues",
           content: [
-            "When floor employees report issues via their POS registers or apps, they accumulate here:",
-            "• Issue Classification: Categories include Infrastructure (e.g. leaking sink), Kitchen, POS, or HRM.",
-            "• Urgency Levels: Critical issues (e.g. freezer breakdown) trigger immediate dashboard warnings.",
-            "• Resolution Tracker: Add comment updates, log repairs, and archive tickets once resolved."
+            "Floor employees report operational problems directly from their devices:",
+            "• Classification: Issues tagged by category (Kitchen, POS, Infrastructure, Hygiene).",
+            "• Org Scoping: Every issue query is strictly scoped to the requesting user's organization."
           ]
         }
       ]
@@ -110,7 +148,8 @@ export const management: CategoryGroup = {
       name: "Manager Approvals",
       path: "/client/:orgId/request",
       breadcrumbs: ["Management Backend", "Approvals Inbox"],
-      description: "Inbox of staff requests requiring manager verification (e.g. shift swaps, discount overrides, expense claims).",
+      description: "Inbox of staff requests requiring manager verification (leave applications, shift swaps, advances).",
+      screenshot: "/src/assets/screenshots/admin_requests.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager"],
       sections: [
@@ -118,10 +157,9 @@ export const management: CategoryGroup = {
           id: "approvals-inbox",
           title: "Audit & Authorization",
           content: [
-            "Review staff requests needing override permissions:",
-            "• Shift Swaps: Check swap details; the system flags if the replacement employee exceeds maximum weekly hours or lacks the required role level.",
-            "• POS Register Discounts: Audit cashiers applying discounts above allowed bounds.",
-            "• Expense Reimbursements: Review scanned receipts uploaded by team members."
+            "Review employee requests needing manager authorization:",
+            "• Leave Applications: Review dates, reasons, and approve or reject with manager comments.",
+            "• Shift Swaps & Advance Requests: Audit requests before payroll locking."
           ]
         }
       ]
@@ -131,24 +169,20 @@ export const management: CategoryGroup = {
       name: "Raw Materials Catalog",
       path: "/client/:orgId/inventory",
       breadcrumbs: ["Management Backend", "Inventory Manager"],
-      description: "Track inventory, safety limits, unit costs, and storage locations.",
-      moduleKey: "MAIN",
+      description: "Track ingredient inventory, safety thresholds, unit costs, and low stock warnings.",
+      screenshot: "/src/assets/screenshots/admin_inventory.png",
+      moduleKey: "INVENTORY",
       roles: ["Admin", "Manager"],
       sections: [
         {
           id: "tracking-ingredients",
           title: "Safety Stocks & Ingredient Shortages",
           content: [
-            "The Raw Materials Inventory catalog helps you monitor stock levels and prevent menu shortages during busy hours:",
-            "• Safety Stock Level: Specify the minimum safety threshold (e.g. 10kg) for each ingredient.",
-            "• Low Stock Alerts: When stock levels fall below the safety threshold, items are highlighted in orange.",
-            "• Quick Adjustments: Log stock adjustments due to kitchen waste, damage, or theft."
-          ],
-          callout: {
-            type: "tip",
-            title: "Prevention Tip",
-            content: "Set your safety stock levels to cover at least two days of peak sales. This provides enough lead time for supplier deliveries."
-          }
+            "The Raw Materials Inventory catalog tracks ingredient stock levels to prevent kitchen shortages:",
+            "• Module Gating: This feature belongs specifically to the `INVENTORY` module toggle (separate from `MAIN`). If a superadmin turns off Inventory for an org, this screen and its sub-pages are withheld.",
+            "• Low Stock Alerts: Highlight items crossing below safety thresholds.",
+            "• Stock Deductions: Automatic consumption tracking based on recipe mappings when POS orders complete."
+          ]
         }
       ]
     },
@@ -157,17 +191,16 @@ export const management: CategoryGroup = {
       name: "Supplier Database",
       path: "/client/:orgId/suppliers",
       breadcrumbs: ["Management Backend", "Supplier Database"],
-      description: "Contact list and order details of verified ingredient vendors.",
-      moduleKey: "MAIN",
+      description: "Contact catalog and vendor details for raw material procurement.",
+      screenshot: "/src/assets/screenshots/admin_suppliers.png",
+      moduleKey: "INVENTORY",
       roles: ["Admin", "Manager"],
       sections: [
         {
           id: "supplier-management",
           title: "Vendor Records",
           content: [
-            "Store supplier names, phone numbers, emails, and physical addresses.",
-            "Link suppliers to specific ingredient categories (e.g. produce, dairy, dry goods) to filter reorders.",
-            "Track supplier delivery reliability, lead times, and pricing histories."
+            "Maintain vendor contact names, GST numbers, phone numbers, and addresses linked to ingredient categories."
           ]
         }
       ]
@@ -177,54 +210,56 @@ export const management: CategoryGroup = {
       name: "Purchase Orders Log",
       path: "/client/:orgId/purchase-orders",
       breadcrumbs: ["Management Backend", "Purchase Orders"],
-      description: "Draft, approve, and send raw material orders to suppliers.",
-      moduleKey: "MAIN",
+      description: "Draft, approve, and issue purchase orders to suppliers for ingredient replenishment.",
+      screenshot: "/src/assets/screenshots/admin_purchase_orders.png",
+      moduleKey: "INVENTORY",
       roles: ["Admin", "Manager"],
       sections: [
         {
           id: "po-workflows",
           title: "Creating & Receiving POs",
           content: [
-            "Generate PO: Build purchase orders automatically based on low-stock alerts.",
-            "Export PDF: Print or email purchase orders directly to vendors.",
-            "Receive PO: Log the delivery and quantities. The system updates stock levels and average cost prices automatically."
+            "Draft purchase orders based on low-stock inventory alerts, export PO records, and log incoming stock receipts."
           ]
         }
       ]
     },
     {
       id: "employee-management",
-      name: "Employee Directory & GPS Logs",
+      name: "Employee Directory & Attendance",
       path: "/client/:orgId/employees",
       breadcrumbs: ["Management Backend", "Staff Directory"],
-      description: "Add new employees, configure custom access roles, and track geofenced shift registers.",
+      description: "Add new employees, configure job roles, and review staff profiles.",
       screenshot: "/src/assets/screenshots/admin_employees.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager"],
       sections: [
         {
           id: "employee-onboarding",
-          title: "Onboarding New Employees",
+          title: "Onboarding Staff",
           content: [
-            "Onboard new employees and set up access credentials in the Employee Directory:",
-            "• Fill in full name, job title, and phone number.",
-            "• Assign an access role (e.g. Waiter, Manager) to set their permissions.",
-            "• Input their monthly base salary. This integrates with attendance registers to calculate monthly pay sheets automatically."
+            "Onboard new employees by specifying name, phone, email, base salary, and designated role.",
+            "If an employee is created without specifying an explicit custom role, the system automatically assigns the baseline 'Employee' role with general self-service permissions."
           ]
-        },
+        }
+      ]
+    },
+    {
+      id: "attendance-management",
+      name: "Staff Attendance Logs",
+      path: "/client/:orgId/attendance",
+      breadcrumbs: ["Management Backend", "Attendance Logs"],
+      description: "Review staff clock-in/clock-out timestamps and GPS geofence checks.",
+      screenshot: "/src/assets/screenshots/admin_attendance.png",
+      moduleKey: "HRM",
+      roles: ["Admin", "Manager"],
+      sections: [
         {
-          id: "gps-attendance-checks",
-          title: "GPS Geofenced Attendance",
+          id: "attendance-ops",
+          title: "Geofenced Check-Ins",
           content: [
-            "The attendance register uses geofencing to ensure employees are physically present when checking in:",
-            "• The app tracks the device's GPS coordinates upon clock-in and checks them against your restaurant coordinates.",
-            "• If an employee attempts to check in outside the geofence, the system flags the log in orange for manager review."
-          ],
-          callout: {
-            type: "note",
-            title: "Anti-Fraud Measure",
-            content: "If geofence checks fail, the employee can still submit their check-in, but it requires manager approval in the dashboard to unlock payroll hours."
-          }
+            "Monitors staff clock-in logs. Clock-ins include GPS coordinates verified against outlet location boundaries."
+          ]
         }
       ]
     },
@@ -233,67 +268,69 @@ export const management: CategoryGroup = {
       name: "Shift Scheduler",
       path: "/client/:orgId/shift-scheduler",
       breadcrumbs: ["Management Backend", "Shift Scheduler"],
-      description: "Weekly scheduler with drag-and-drop slots to arrange waiter and chef shifts.",
-      moduleKey: "MAIN",
+      description: "Weekly scheduler to arrange waiter, cashier, and chef shift rosters.",
+      screenshot: "/src/assets/screenshots/admin_shift_scheduler.png",
+      moduleKey: "HRM",
       roles: ["Admin", "Manager"],
       sections: [
         {
           id: "shift-planning",
           title: "Roster Management",
           content: [
-            "Manage your staffing levels dynamically week-by-week:",
-            "• Roster Grid: Weekly calendar showing scheduled morning, evening, and closing shifts.",
-            "• Drag-and-Drop: Drag employee profile badges into shift slots.",
-            "• Smart Checks: Warns if an employee is double-scheduled, scheduled on an approved leave day, or exceeds maximum hourly limits."
+            "Weekly roster grid allowing managers to assign staff to morning, evening, and night shifts."
           ]
         }
       ]
     },
     {
       id: "voucher-settings",
-      name: "Voucher Settings",
+      name: "Voucher Settings (Employee Rewards)",
       path: "/client/:orgId/voucher",
       breadcrumbs: ["Management Backend", "Voucher Settings"],
-      description: "Manage employee rewards, performance vouchers, and incentive codes.",
+      description: "Issue employee performance vouchers and internal reward incentives.",
+      screenshot: "/src/assets/screenshots/admin_vouchers.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager"],
       sections: [
         {
-          id: "vouchers-ops",
-          title: "Employee Incentives",
+          id: "vouchers-vs-coupons",
+          title: "Vouchers vs. Coupons Distinction",
           content: [
-            "Motivate staff by issuing performance codes redeemable for cash payouts or gift items. Track code lifecycle logs to prevent duplicate payouts."
+            "It is important to distinguish between Vouchers and Coupons in OutletOps:",
+            "• Vouchers: Internal employee reward codes issued to staff members for good performance or shift milestones, redeemable in their staff wallet.",
+            "• Coupons: Customer-facing checkout discount codes created by admins to offer percentage or flat discounts at POS checkout."
           ]
         }
       ]
     },
     {
       id: "coupon-configurations",
-      name: "Coupon Configurations",
+      name: "Coupon Configurations (Customer Discounts)",
       path: "/client/:orgId/coupons",
       breadcrumbs: ["Management Backend", "Coupon Config"],
-      description: "Create customer discount codes, seasonal offers, and cash register promo campaigns.",
+      description: "Create customer discount codes, promotional offers, and checkout discount rules.",
+      screenshot: "/src/assets/screenshots/admin_coupons.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager"],
       sections: [
         {
           id: "coupon-campaigns",
-          title: "Discounts & Promos",
+          title: "Customer Checkout Discounts",
           content: [
-            "Configure marketing campaigns to incentivize customer traffic:",
-            "• Discount Calculation: Set flat cash discounts or percentage cuts.",
-            "• Safety Boundaries: Enforce minimum ticket sizes, limits per customer, and start/expiry schedules.",
-            "• Active Flag: Disable campaign codes immediately if profit margins dip."
+            "Configure promo codes for POS or QR menu ordering:",
+            "• Calculation: Percentage off (e.g. 15% off) or flat cash discount.",
+            "• Usage Limits: Enforce usage caps (e.g. limit to 50 uses). If an order using a single-use coupon is cancelled, the usage counter automatically reverses!"
           ]
         }
       ]
     },
     {
       id: "sop-list",
-      name: "SOP List",
+      name: "SOP Directory",
       path: "/client/:orgId/sop",
       breadcrumbs: ["Management Backend", "SOP List"],
-      description: "Catalog of restaurant Standard Operating Procedures covering hygiene, kitchen safety, and service rules.",
+      description: "Standard Operating Procedures covering kitchen safety, hygiene, and service standards.",
+      screenshot: "/src/assets/screenshots/admin_sop.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager", "Chef", "Waiter"],
       sections: [
@@ -301,25 +338,7 @@ export const management: CategoryGroup = {
           id: "sops-oversight",
           title: "Operational Compliance",
           content: [
-            "Access standard instructions categorized by department (Kitchen Safety, Table Service, Closing Duties). Monitor employee 'read receipts' to ensure regulatory compliance and brand standard training."
-          ]
-        }
-      ]
-    },
-    {
-      id: "create-sop",
-      name: "Create SOP",
-      path: "/client/:orgId/sop/new",
-      breadcrumbs: ["Management Backend", "Create SOP"],
-      description: "Form to draft new operating guidelines or hygiene checklists.",
-      moduleKey: "MAIN",
-      roles: ["Admin", "Manager"],
-      sections: [
-        {
-          id: "sop-fields",
-          title: "SOP Form Fields",
-          content: [
-            "Draft procedure documents with attachments, target roles (e.g. Chefs only), and mandatory read acknowledgments."
+            "Publish departmental procedure guides for staff training and compliance auditing."
           ]
         }
       ]
@@ -329,51 +348,54 @@ export const management: CategoryGroup = {
       name: "Salary & Payroll",
       path: "/client/:orgId/salary-management",
       breadcrumbs: ["Management Backend", "Salary Management"],
-      description: "Track base salary, calculate overtime multipliers, and manage payroll cycles.",
-      moduleKey: "MAIN",
+      description: "Manage monthly staff salaries, process payroll runs, and view salary ledgers.",
+      screenshot: "/src/assets/screenshots/admin_salary.png",
+      moduleKey: "PAYROLL",
       roles: ["Admin", "Manager"],
       sections: [
         {
           id: "payroll-processing",
-          title: "Payroll Calculations",
+          title: "Payroll Ledgers",
           content: [
-            "Synthesize attendance logs, base hourly wages, and overtime constants into clean monthly payouts. Add bonuses, track advance payments, and generate PDF payslips."
+            "Calculates monthly staff pay based on base salary, attendance logs, approved advances, and bonus credits."
           ]
         }
       ]
     },
     {
       id: "audit-logs",
-      name: "Audit Logs",
+      name: "Activity Audit Logs",
       path: "/client/:orgId/logs",
       breadcrumbs: ["Management Backend", "Audit Logs"],
-      description: "Detailed security logs showing manager changes and critical actions.",
+      description: "Detailed security audit trail tracking manager overrides, menu edits, and system changes.",
+      screenshot: "/src/assets/screenshots/admin_logs.png",
       moduleKey: "MAIN",
       roles: ["Admin"],
       sections: [
         {
           id: "audit-trail",
-          title: "Security Auditing",
+          title: "System Audit Trail",
           content: [
-            "Review transaction trails logs containing user IDs, timestamps, and IP addresses. Tracks settings changes, overrides, menu updates, and password updates."
+            "Logs user ID, IP address, timestamp, and action description for administrative overrides, bill voids, and settings updates."
           ]
         }
       ]
     },
     {
       id: "support-desk",
-      name: "Support Desk",
+      name: "Live Support Desk",
       path: "/client/:orgId/live-support",
       breadcrumbs: ["Management Backend", "Support Desk"],
-      description: "Direct chat line to get assistance from OutletOps operators.",
+      description: "Direct real-time support chat connecting restaurant managers to OutletOps operators.",
+      screenshot: "/src/assets/screenshots/admin_live_support.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager"],
       sections: [
         {
           id: "client-support",
-          title: "Support Tickets",
+          title: "Support Messaging",
           content: [
-            "Log tickets detailing platform errors. Attach log links or screenshots, and chat with help desk operators in real time."
+            "Open live chat tickets with platform superadmins to request assistance or report platform questions."
           ]
         }
       ]
@@ -383,15 +405,16 @@ export const management: CategoryGroup = {
       name: "My Wallet",
       path: "/client/:orgId/wallet",
       breadcrumbs: ["Management Backend", "My Wallet"],
-      description: "Personal payment logs showing paid salaries, vouchers, and pending bonuses.",
+      description: "Personal payment ledger showing salary credits, claimed vouchers, and payouts.",
+      screenshot: "/src/assets/screenshots/admin_wallet.png",
       moduleKey: "MAIN",
       roles: ["Admin", "Manager", "Chef", "Waiter", "Cashier"],
       sections: [
         {
           id: "wallet-ledger",
-          title: "Staff Pay Ledger",
+          title: "Personal Pay Ledger",
           content: [
-            "Allows employees to audit their monthly payroll checks, claim voucher balances, and track approved bonuses."
+            "Accessible to all staff roles to review monthly salary credits, voucher balances, and expense payouts."
           ]
         }
       ]
@@ -401,33 +424,76 @@ export const management: CategoryGroup = {
       name: "Integrations Desk",
       path: "/client/:orgId/integrations",
       breadcrumbs: ["Management Backend", "Integrations"],
-      description: "Configure third-party aggregator connections (e.g. Swiggy, Zomato, SMS gateways).",
+      description: "Configure third-party food aggregators (Zomato, Swiggy) and WhatsApp messaging.",
+      screenshot: "/src/assets/screenshots/admin_integrations.png",
       moduleKey: "MAIN",
       roles: ["Admin"],
       sections: [
         {
           id: "integrations-setup",
-          title: "Aggregator Configuration",
+          title: "Aggregators & WhatsApp Sync",
           content: [
-            "Sync your menus to food aggregators (Zomato/Swiggy) through direct API integrations. Update pricing and items instantly and auto-route orders to your POS display."
+            "Manage Zomato and Swiggy order sync connections and configure WhatsApp order notifications."
+          ]
+        }
+      ]
+    },
+    {
+      id: "payment-gateways",
+      name: "Payment Gateways Config",
+      path: "/client/:orgId/payment-gateways",
+      breadcrumbs: ["Management Backend", "Payment Gateways"],
+      description: "Link real payment gateways (Razorpay live, PayTM ready) to accept digital payments.",
+      screenshot: "/src/assets/screenshots/admin_payment_gateways.png",
+      moduleKey: "MAIN",
+      roles: ["Admin"],
+      sections: [
+        {
+          id: "gateway-link-pattern",
+          title: "Link Many, One Active Architecture",
+          content: [
+            "OutletOps uses a 'Link Many, One Active' pattern for gateway configurations (`OrgPaymentGatewayLink`):",
+            "• Razorpay: Live end-to-end (order creation, signature-verified webhooks, auto table clearing on payment).",
+            "• PayTM: Code-complete integration awaiting production credentials.",
+            "• PhonePe: Planned for future rollout."
           ]
         }
       ]
     },
     {
       id: "role-permissions-config",
-      name: "Role & Permissions Config",
+      name: "Role Management",
       path: "/client/:orgId/roles",
-      breadcrumbs: ["Management Backend", "Role Configurations"],
-      description: "Fine-tune employee accessibility limits and custom permissions.",
+      breadcrumbs: ["Management Backend", "Role Management"],
+      description: "Create custom localized roles (e.g., Shift Supervisor, Bar Manager) and tune permissions.",
+      screenshot: "/src/assets/screenshots/admin_roles.png",
       moduleKey: "MAIN",
       roles: ["Admin"],
       sections: [
         {
           id: "permissions-tuning",
-          title: "Staff Access Permissions",
+          title: "Custom Role Creation",
           content: [
-            "Build unique roles (e.g. Bar Manager) with precise page access flags. Lock or unlock functions like print receipt and register adjustments."
+            "Create custom roles with specific `pageSlug` and `permissionKey` check-boxes for localized team structures."
+          ]
+        }
+      ]
+    },
+    {
+      id: "notifications-center",
+      name: "Notifications Center",
+      path: "/client/:orgId/notifications",
+      breadcrumbs: ["Management Backend", "Notifications"],
+      description: "System notifications inbox for operational alerts, low stock warnings, and approvals.",
+      screenshot: "/src/assets/screenshots/admin_notifications.png",
+      moduleKey: "MAIN",
+      roles: ["Admin"],
+      sections: [
+        {
+          id: "notifications-inbox",
+          title: "Operational Alerts Inbox",
+          content: [
+            "Displays system alerts including low stock threshold warnings, leave submissions, and waiter call escalations."
           ]
         }
       ]
@@ -436,21 +502,20 @@ export const management: CategoryGroup = {
       id: "admin-settings",
       name: "General Settings",
       path: "/client/:orgId/settings",
-      roles: ["Admin"],
-      moduleKey: "MAIN",
       breadcrumbs: ["Management Backend", "General Settings"],
-      description: "Primary setup screen for tax rates, brand details, and receipt printing layouts.",
+      description: "Primary configuration screen for legal business details, GSTIN tax rates, and receipt headers.",
       screenshot: "/src/assets/screenshots/admin_settings.png",
+      moduleKey: "MAIN",
+      roles: ["Admin"],
       sections: [
         {
           id: "general-configs",
-          title: "General Settings Setup",
+          title: "Outlet Legal & Tax Configuration",
           content: [
-            "Configure critical outlet variables printed on legal bills:",
-            "• Legal Name: Brand title printed on headers.",
-            "• Address details: Physical address lines.",
-            "• GSTIN / Tax Code: Government business registration identifier.",
-            "• Tax Rate: Set active GST/VAT percentage targets."
+            "Configure legal outlet details printed on customer bills:",
+            "• Legal Name & Address: Header text on receipts.",
+            "• GSTIN Code: Government business registration identifier.",
+            "• Default Tax Rate: Active GST/VAT percentage."
           ]
         }
       ]
