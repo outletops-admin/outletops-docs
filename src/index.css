@@ -1083,6 +1083,38 @@ strong {
   color: hsl(var(--primary));
 }
 
+/* Numbered step lists and per-section screenshots */
+.article-steps-list {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.article-steps-list li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+.article-steps-list li::marker {
+  color: hsl(var(--primary));
+  font-weight: 700;
+}
+.section-screenshot {
+  margin: 0.5rem 0 1.75rem 0;
+  border: 1px solid hsl(var(--border-color));
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.section-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.section-screenshot figcaption {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  color: hsl(var(--text-muted));
+  border-top: 1px solid hsl(var(--border-color));
+}
+
 /* Feedback panel and ratings widget */
 .article-footer-divider {
   height: 1px;
