@@ -73,7 +73,7 @@ export const gettingStarted: CategoryGroup = {
             "Before take-off, open the Management Backend and navigate to General Settings. You must set up tax rules so register calculations match regional legal receipts:",
             "• Input your brand's legal business name and outlet address. This text appears exactly at the top of printed bills.",
             "• Type in your regional GSTIN or tax registration number.",
-            "• Configure your standard VAT or GST tax rate (e.g. 5% for standard dine-in, 18% if serving alcohol)."
+            "• Configure your GST rate in Settings → Billing & Taxes (usually 5% for standard dine-in). Alcohol is outside GST: put liquor categories in the Bar group with your state VAT rate (see Restaurant Onboarding → Billing & Taxes)."
           ],
           callout: {
             type: "warning",

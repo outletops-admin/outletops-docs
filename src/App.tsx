@@ -560,6 +560,29 @@ function App() {
                     </ul>
                   )}
 
+                  {/* Numbered steps */}
+                  {section.steps && section.steps.length > 0 && (
+                    <ol className="article-steps-list">
+                      {section.steps.map((s, idx) => (
+                        <li key={idx}>{s}</li>
+                      ))}
+                    </ol>
+                  )}
+
+                  {/* Section screenshot */}
+                  {section.screenshot && (
+                    <figure
+                      className="section-screenshot"
+                      onClick={() => setLightboxImage({
+                        src: section.screenshot || '',
+                        caption: section.screenshotCaption || section.title
+                      })}
+                    >
+                      <img src={section.screenshot} alt={section.screenshotCaption || section.title} loading="lazy" />
+                      {section.screenshotCaption && <figcaption>{section.screenshotCaption}</figcaption>}
+                    </figure>
+                  )}
+
                   {/* Callout alert panel */}
                   {section.callout && (
                     <div className={`callout-box ${section.callout.type}`}>

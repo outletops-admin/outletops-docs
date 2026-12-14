@@ -11,7 +11,12 @@ export interface DocSection {
   title: string;
   content: string[];
   bullets?: string[];
+  /** Numbered, do-this-in-order steps. */
+  steps?: string[];
   callout?: DocCallout;
+  /** Optional screenshot shown under this section (path under /public). */
+  screenshot?: string;
+  screenshotCaption?: string;
 }
 
 export interface ArticleDetail {
@@ -33,6 +38,7 @@ export interface CategoryGroup {
   articles: ArticleDetail[];
 }
 
+import { onboarding } from './categories/onboarding';
 import { gettingStarted } from './categories/gettingStarted';
 import { superadmin } from './categories/superadmin';
 import { management } from './categories/management';
@@ -41,6 +47,7 @@ import { publicCategory } from './categories/public';
 
 export const docsData: CategoryGroup[] = [
   gettingStarted,
+  onboarding,
   superadmin,
   management,
   pos,
