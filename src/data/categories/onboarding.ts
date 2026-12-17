@@ -215,14 +215,15 @@ export const onboarding: CategoryGroup = {
           title: 'C. Food & Bar billing (outlets that serve alcohol)',
           content: [
             'Open "Food & Bar billing". Every category belongs to one group: Food, Bar or Other. Each group can have its own tax rate and its own "tax added on top / included" setting.',
-            'How the rate for an item is picked, in order: (1) the item\'s own GST rate, if set; (2) its group\'s rate, if "Separate Food & Bar tax" is ON; (3) the outlet default rate.',
+            'How the rate for an item is picked, in order: (1) the item\'s own rate, if set (called "VAT rate" on Bar items, "GST rate" on others); (2) its group\'s rate, if "Separate Food & Bar tax" is ON; (3) the outlet default rate.',
           ],
           steps: [
             'At the bottom, under "Which group is each category in?", set every alcohol category to Bar. Soft drinks, mocktails, tea and coffee stay in Food.',
             'Set the Bar row\'s Tax rate to the VAT rate you created. The orange note "Liquor is outside GST…" goes away once Bar has a VAT rate.',
             'Leave Food on "Outlet default (GST 5%)" unless the CA says otherwise.',
             'Click Save group settings, then switch "Separate Food & Bar tax" ON.',
-            'Do not give alcohol items their own GST rate in the Menu. An item\'s own rate beats the Bar group, so it would get GST instead of VAT.',
+            'Do not give alcohol items a GST rate in the Menu. An item\'s own rate beats the Bar group, so it would get GST instead of VAT. On a Bar item the field is called "VAT rate"; leave it empty so the Bar group\'s VAT applies. GST rates there are only for non-alcoholic drinks.',
+            'If "Separate Food & Bar tax" stays OFF, liquor gets the default GST unless each liquor item has a VAT rate picked. The menu item form shows an orange warning in that case.',
           ],
           screenshot: IMG + '03b_food_bar.png',
           screenshotCaption: 'Food & Bar billing: Bar group with its own tax rate',
@@ -301,7 +302,7 @@ export const onboarding: CategoryGroup = {
           bullets: [
             'Item name, Price (₹), Category.',
             'Veg / Egg / Non-Veg, Spice level, Prep time (min), Description, Photo.',
-            'GST rate: leave EMPTY for normal items so the category group / outlet default applies. Set it only for special items (e.g. a packaged item at 18%).',
+            'Tax rate: called "GST rate" for food and "VAT rate" for Bar categories. Leave it EMPTY for normal items; the box shows which rate will be used. Set it only for special items (e.g. a packaged item at GST 18%). If an orange warning appears under it, the item would get the wrong kind of tax: follow what it says.',
             'Discount (%): a standing discount shown with the old price crossed out.',
             'On the menu: switch off to hide an item when it runs out.',
           ],
