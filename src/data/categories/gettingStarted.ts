@@ -59,6 +59,102 @@ export const gettingStarted: CategoryGroup = {
       ]
     },
     {
+      id: "taxes-explained",
+      name: "Taxes Explained (GST & VAT)",
+      breadcrumbs: ["Getting Started", "Taxes Explained"],
+      description: "What GST, CGST, SGST, IGST, UTGST and VAT mean, which one applies to what you sell, and how OutletOps works out the tax on every bill. Plain language, with worked examples.",
+      moduleKey: "MAIN",
+      roles: ["Admin", "Manager", "Cashier"],
+      sections: [
+        {
+          id: "tax-two-kinds",
+          title: "1. Two kinds of tax: GST and VAT",
+          content: [
+            "A restaurant bill in India can carry two different taxes. Which one applies depends on what was sold, not on who is buying.",
+          ],
+          bullets: [
+            "GST (Goods and Services Tax): on food, soft drinks, mocktails, tea, coffee, packaged items and almost everything else. Usually 5% for a standalone restaurant.",
+            "VAT (Value Added Tax): on alcohol (liquor, beer, wine). Alcohol for drinking is outside GST, so each state charges its own VAT on it. The percentage depends on your state.",
+            "One bill can have both: GST on the food and VAT on the drinks.",
+          ],
+          callout: {
+            type: "important",
+            title: "Never put alcohol on GST",
+            content: "Charging GST on liquor is wrong in law, and the amount usually differs from the state VAT you owe. Always give liquor a VAT rate. Section 4 shows how.",
+          },
+        },
+        {
+          id: "tax-gst-parts",
+          title: "2. The parts of GST: CGST, SGST, UTGST and IGST",
+          content: [
+            "GST is one tax, but the bill shows it split by who receives the money. OutletOps picks the right split for you from your Tax Type and GSTIN.",
+          ],
+          bullets: [
+            "CGST + SGST (normal dine-in): half goes to the central government (CGST) and half to your state (SGST). GST 5% prints as CGST 2.5% + SGST 2.5%.",
+            "UTGST: in union territories without their own legislature (Chandigarh, Ladakh, Dadra & Nagar Haveli and Daman & Diu, Andaman & Nicobar, Lakshadweep), the state half is called UTGST instead of SGST. Same amount, different name. OutletOps reads this from the first two digits of your GSTIN.",
+            "IGST: when the sale is from one state to another. The whole 5% prints as IGST 5%. Normal dine-in is never IGST. Use it only if your accountant tells you to.",
+            "VAT is never split. VAT 20% prints as one VAT line.",
+          ],
+        },
+        {
+          id: "tax-settings-meaning",
+          title: "3. What each tax setting means",
+          content: ["All of these are in Settings → Billing & Taxes."],
+          bullets: [
+            "GST Enabled: switch OFF only if the restaurant is not registered for GST. Then no GST is added. VAT on liquor is still added.",
+            "Tax added on top (Tax Inclusive OFF): the menu price is before tax. A ₹100 dish costs ₹105 with 5% GST.",
+            "Tax included (Tax Inclusive ON): the menu price already contains the tax. A ₹105 dish stays ₹105: ₹100 food + ₹5 GST inside it.",
+            "Composition Scheme: for small businesses registered as Composition dealers. They may not collect GST from customers, so no GST is added and the bill prints as \"Bill of Supply\". VAT on liquor is still added.",
+            "Default rate: the GST rate used for any item that has no rate of its own. Make your normal food rate (usually GST 5%) the default.",
+            "Separate Food & Bar tax: lets the Food group and the Bar group each have their own rate and their own \"on top / included\" setting. Turn it on if you sell alcohol.",
+          ],
+        },
+        {
+          id: "tax-which-rate",
+          title: "4. How each item gets its rate",
+          content: [
+            "Every menu category belongs to a group: Food, Bar or Other. Put alcohol categories in Bar; soft drinks, mocktails, tea and coffee stay in Food. OutletOps then picks each item's rate in this order:",
+          ],
+          steps: [
+            "The item's own rate, if you set one on the item. On a Bar item this field is called \"VAT rate\"; on a food item it is called \"GST rate\".",
+            "Its group's rate, if Separate Food & Bar tax is ON. For example, Bar → your state VAT rate.",
+            "The outlet's default rate.",
+          ],
+          callout: {
+            type: "warning",
+            title: "Selling alcohol? Do one of these",
+            content: "Either switch Separate Food & Bar tax ON and give the Bar group your VAT rate (easiest), or pick the VAT rate on every liquor item. If you do neither, liquor falls back to the default GST rate. The menu item form shows an orange warning when that would happen.",
+          },
+        },
+        {
+          id: "tax-examples",
+          title: "5. Worked examples",
+          content: ["All with GST 5% as the default and a VAT 20% rate for liquor. Your state's VAT percentage may differ."],
+          bullets: [
+            "Food only, tax on top: ₹620 food → CGST ₹15.50 + SGST ₹15.50 → bill ₹651.",
+            "Food only, tax included: ₹620 food → ₹590.48 food + CGST ₹14.76 + SGST ₹14.76 → bill stays ₹620.",
+            "Liquor, VAT on top: 2 drinks at ₹400 = ₹800 → VAT ₹160 → bill ₹960.",
+            "Liquor, VAT included: ₹800 → ₹666.67 + VAT ₹133.33 → bill stays ₹800.",
+            "Mixed bill: ₹620 food (GST 5%) + ₹800 liquor (VAT 20%) + ₹150 packaged drink set to GST 18% → CGST ₹29 + SGST ₹29 + VAT ₹160 → bill ₹1,788. The bill prints Food and Bar as separate sections.",
+            "Discount: tax is worked out after the discount. With 10% off the mixed bill above, everything is taxed on the lower amounts → bill ₹1,609.20.",
+            "Composition dealer, same mixed bill: no GST, VAT ₹160 still added → bill ₹1,730.",
+          ],
+        },
+        {
+          id: "tax-delivery-apps",
+          title: "6. Orders from delivery apps",
+          content: [
+            "For orders that come through Zomato or Swiggy, the app collects and pays the GST itself. OutletOps therefore adds no tax to those orders.",
+          ],
+          callout: {
+            type: "tip",
+            title: "Not sure which rate applies?",
+            content: "Rates depend on your type of restaurant and your state. Confirm your GST rate and your state VAT on liquor with your accountant (CA) before going live, and use the bill preview in Settings → Billing & Taxes to check a sample bill.",
+          },
+        },
+      ],
+    },
+    {
       id: "initial-setup-checklist",
       name: "Initial Setup Checklist",
       breadcrumbs: ["Getting Started", "Initial Setup"],
@@ -73,7 +169,7 @@ export const gettingStarted: CategoryGroup = {
             "Before take-off, open the Management Backend and navigate to General Settings. You must set up tax rules so register calculations match regional legal receipts:",
             "• Input your brand's legal business name and outlet address. This text appears exactly at the top of printed bills.",
             "• Type in your regional GSTIN or tax registration number.",
-            "• Configure your GST rate in Settings → Billing & Taxes (usually 5% for standard dine-in). Alcohol is outside GST: put liquor categories in the Bar group with your state VAT rate (see Restaurant Onboarding → Billing & Taxes)."
+            "• Configure your GST rate in Settings → Billing & Taxes (usually 5% for standard dine-in). Alcohol is outside GST: put liquor categories in the Bar group with your state VAT rate. New to GST and VAT? Read Getting Started → Taxes Explained."
           ],
           callout: {
             type: "warning",

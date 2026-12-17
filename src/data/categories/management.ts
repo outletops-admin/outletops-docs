@@ -515,7 +515,7 @@ export const management: CategoryGroup = {
             "Configure legal outlet details printed on customer bills:",
             "• Legal Name & Address: Header text on receipts.",
             "• GSTIN Code: Government business registration identifier.",
-            "• Default Tax Rate: Active GST/VAT percentage."
+            "• Tax rates: your GST rates (one marked default, used for every item without its own rate) and a VAT rate for liquor. Set them in Settings → Billing & Taxes. See Getting Started → Taxes Explained."
           ]
         }
       ]
