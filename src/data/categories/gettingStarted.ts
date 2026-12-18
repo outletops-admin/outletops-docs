@@ -99,7 +99,7 @@ export const gettingStarted: CategoryGroup = {
         {
           id: "tax-settings-meaning",
           title: "3. What each tax setting means",
-          content: ["All of these are in Settings → Billing & Taxes."],
+          content: ["All of these are in Settings → Billing & Taxes → Taxes tab. Service charge and late-night charge are on the Charges tab."],
           bullets: [
             "GST Enabled: switch OFF only if the restaurant is not registered for GST. Then no GST is added. VAT on liquor is still added.",
             "Tax added on top (Tax Inclusive OFF): the menu price is before tax. A ₹100 dish costs ₹105 with 5% GST.",
@@ -146,7 +146,7 @@ export const gettingStarted: CategoryGroup = {
           id: "tax-service-charge",
           title: "6. Service charge",
           content: [
-            "A service charge is not a tax. Set it up under Settings → Billing & Taxes → Service charge (a %, and the name printed on the bill).",
+            "A service charge is not a tax. Set it up under Settings → Billing & Taxes → Charges tab (a %, and the name printed on the bill).",
           ],
           bullets: [
             "It's optional for the guest. Staff add it in the bill window with one tap and remove it if the guest asks, any time before the bill is paid. Consumer protection guidelines say it can't be added automatically or made compulsory.",
@@ -164,7 +164,7 @@ export const gettingStarted: CategoryGroup = {
           id: "tax-separate-bills",
           title: "7. Separate Food and Bar bills",
           content: [
-            "With Separate Food & Bar tax on, you can also print a table's food and drinks as two bills: Settings → Billing & Taxes → Separate Food and Bar bills.",
+            "With Separate Food & Bar tax on, you can also print a table's food and drinks as two bills: Settings → Billing & Taxes → Bills & printing tab.",
           ],
           bullets: [
             "The food bill is a GST tax invoice with your normal bill number. The bar bill (liquor, VAT only) has its own number series, BAR by default.",
