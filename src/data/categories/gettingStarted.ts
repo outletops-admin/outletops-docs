@@ -107,6 +107,8 @@ export const gettingStarted: CategoryGroup = {
             "Composition Scheme: for small businesses registered as Composition dealers. They may not collect GST from customers, so no GST is added and the bill prints as \"Bill of Supply\". VAT on liquor is still added.",
             "Default rate: the GST rate used for any item that has no rate of its own. Make your normal food rate (usually GST 5%) the default.",
             "Separate Food & Bar tax: lets the Food group and the Bar group each have their own rate and their own \"on top / included\" setting. Turn it on if you sell alcohol.",
+            "Inter-state (IGST): leave OFF. Food served at your outlet is taxed in your state as CGST + SGST, even when the guest is from another state. OutletOps asks you to confirm before turning it on.",
+            "Tax rates: pick GST rates from the list (0, 0.25, 1.5, 3, 5, 18 or 40%). OutletOps splits each into CGST and SGST for you. A rate that isn't a real GST rate, a duplicate, or a service charge added as a \"tax\" is refused, and older ones like that get a red \"Check this rate\" tag.",
           ],
         },
         {
@@ -141,8 +143,39 @@ export const gettingStarted: CategoryGroup = {
           ],
         },
         {
+          id: "tax-service-charge",
+          title: "6. Service charge",
+          content: [
+            "A service charge is not a tax. Set it up under Settings → Billing & Taxes → Service charge (a %, and the name printed on the bill).",
+          ],
+          bullets: [
+            "It's optional for the guest. Staff add it in the bill window with one tap and remove it if the guest asks, any time before the bill is paid. Consumer protection guidelines say it can't be added automatically or made compulsory.",
+            "It's worked out on the food and drinks after any discount, before tax.",
+            "GST is charged on it at the same rate as the food (e.g. 5%). With Separate Food & Bar tax on, the bar's share carries the bar's VAT, unless you choose one rate for it.",
+            "Example: ₹1,000 food with a 10% service charge → ₹100 service charge, CGST ₹27.50 + SGST ₹27.50 → bill ₹1,155.",
+          ],
+          callout: {
+            type: "warning",
+            title: "Don't add a service charge as a tax rate",
+            content: "A \"Service charge 5%\" tax rate makes every bill show it as GST. Use the Service charge setting instead.",
+          },
+        },
+        {
+          id: "tax-separate-bills",
+          title: "7. Separate Food and Bar bills",
+          content: [
+            "With Separate Food & Bar tax on, you can also print a table's food and drinks as two bills: Settings → Billing & Taxes → Separate Food and Bar bills.",
+          ],
+          bullets: [
+            "The food bill is a GST tax invoice with your normal bill number. The bar bill (liquor, VAT only) has its own number series, BAR by default.",
+            "Each bill shows the other's number. The guest pays once for both.",
+            "Keep soft drinks and mocktails in the Food group: they carry GST and belong on the food bill.",
+            "In Reports → Tax each bill is its own row, and bar bills are listed apart from the GST bill series.",
+          ],
+        },
+        {
           id: "tax-delivery-apps",
-          title: "6. Orders from delivery apps",
+          title: "8. Orders from delivery apps",
           content: [
             "For orders that come through Zomato or Swiggy, the app collects and pays the GST itself. OutletOps therefore adds no tax to those orders.",
           ],
